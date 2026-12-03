@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="t d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace">
+<title id="t">Energy review — its own backtest was flattering</title>
+<desc id="d">An ISO 50001 energy review tool checked on 51 real meters from 45 public buildings in Drammen, Norway. The page's own backtest reused equations fitted on the whole history and announced a median forecast error of 18.6% at 6 months. With the model refitted at each date, the error is 20.0%, against 22.9% for "same week last year"; the tool clearly beats that naive method on 34 meters of 51, not 43. Drift detection was measured by injecting sustained increases into the same series: within 4 weeks the page flags 67% of +20% drifts, 37% of +10%, 26% of +5% and 22% of +3%, against 15% on the same series with no drift injected. Untouched series raise about 1.5 false alarms a year, so the criteria set in advance are not met and the page claims no reliability.</desc>
+<rect width="1200" height="620" fill="#F5F3EE"/>
+
+<!-- headline -->
+<text x="56" y="64" font-size="14" letter-spacing=".2em" fill="#7A766E">ISO 50001 ENERGY REVIEW · CHECKED ON 51 REAL METERS</text>
+<text x="56" y="116" font-size="44" font-weight="700" fill="#141414">Its own backtest was flattering.</text>
+<text x="56" y="154" font-size="19" fill="#4A4740">Rerun on 51 meters from 45 public buildings, with the model refitted</text>
+<text x="56" y="180" font-size="19" fill="#4A4740">at each date, the forecast lost 1.4 points. The page now shows that.</text>
+
+<!-- left: the forecast error, before and after the strict protocol -->
+<text x="56" y="236" font-size="13" letter-spacing=".2em" fill="#7A766E">FORECAST ERROR, 6 MONTHS AHEAD</text>
+<text x="56" y="268" font-size="17" fill="#4A4740">First shown by the page</text>
+<text x="56" y="326" font-size="60" font-weight="700" fill="#A9A79F">18.6%</text>
+<line x1="50" y1="306" x2="242" y2="306" stroke="#7A766E" stroke-width="2"/>
+<text x="56" y="368" font-size="17" fill="#4A4740">Refitted at each date</text>
+<text x="56" y="426" font-size="60" font-weight="700" fill="#141414">20.0%</text>
+<text x="56" y="466" font-size="15" fill="#7A766E">Same week last year: 22.9%</text>
+<text x="56" y="492" font-size="15" fill="#7A766E">Beats it on 34 meters of 51, not 43.</text>
+<text x="56" y="518" font-size="15" fill="#7A766E">Median error (WAPE) per meter.</text>
+<line x1="410" y1="226" x2="410" y2="556" stroke="#E1E0D9" stroke-width="1"/>
+
+<!-- right: injected drifts flagged within 4 weeks, against the same series with no drift -->
+<text x="440" y="236" font-size="13" letter-spacing=".2em" fill="#7A766E">AN INJECTED DRIFT, FLAGGED WITHIN 4 WEEKS</text>
+<g stroke-width="1">
+  <line x1="735" y1="278" x2="735" y2="466" stroke="#E1E0D9"/>
+  <line x1="820" y1="278" x2="820" y2="466" stroke="#E1E0D9"/>
+  <line x1="905" y1="278" x2="905" y2="466" stroke="#E1E0D9"/>
+  <line x1="990" y1="278" x2="990" y2="466" stroke="#E1E0D9"/>
+  <line x1="650" y1="278" x2="650" y2="466" stroke="#C3C2B7"/>
+</g>
+<g font-size="13" fill="#898781" text-anchor="middle">
+  <text x="650" y="488">0</text><text x="735" y="488">20%</text><text x="820" y="488">40%</text><text x="905" y="488">60%</text><text x="990" y="488">80%</text>
+</g>
+<!-- bars: 22px, 4px rounded data end, square at the baseline -->
+<path d="M650 291 H930.8 Q934.8 291 934.8 295 V309 Q934.8 313 930.8 313 H650 Z" fill="#2A78D6"/>
+<path d="M650 337 H803.3 Q807.3 337 807.3 341 V355 Q807.3 359 803.3 359 H650 Z" fill="#2A78D6"/>
+<path d="M650 383 H756.5 Q760.5 383 760.5 387 V401 Q760.5 405 756.5 405 H650 Z" fill="#B9B7AE"/>
+<path d="M650 429 H739.5 Q743.5 429 743.5 433 V447 Q743.5 451 739.5 451 H650 Z" fill="#B9B7AE"/>
+<g font-size="17" fill="#141414" text-anchor="end">
+  <text x="634" y="308">+20% drift</text>
+  <text x="634" y="354">+10% drift</text>
+  <text x="634" y="400" fill="#4A4740">+5% drift</text>
+  <text x="634" y="446" fill="#4A4740">+3% drift</text>
+</g>
+<g font-size="16" fill="#141414">
+  <text x="943" y="308">67%</text>
+  <text x="815" y="354">37%</text>
+  <text x="769" y="400" fill="#4A4740">26%</text>
+  <text x="752" y="446" fill="#4A4740">22%</text>
+</g>
+<line x1="713.8" y1="278" x2="713.8" y2="466" stroke="#141414" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="713.8" y="268" font-size="13" font-weight="700" fill="#141414" text-anchor="middle">no drift: 15%</text>
+<g font-size="16">
+  <text x="1012" y="308" font-weight="700" fill="#141414">→ caught</text>
+  <text x="1012" y="354" font-weight="700" fill="#141414">→ slower</text>
+  <text x="1012" y="400" fill="#7A766E">→ noise</text>
+  <text x="1012" y="446" fill="#7A766E">→ noise</text>
+</g>
+<text x="440" y="524" font-size="15" fill="#7A766E">Untouched series still raise about 1.5 false alarms a year.</text>
+<text x="440" y="550" font-size="15" fill="#7A766E">The criteria set in advance are not met: no reliability claim.</text>
+</svg>
