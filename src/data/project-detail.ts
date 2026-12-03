@@ -71,6 +71,56 @@ export const projectDetails: ProjectDetail[] = [
     ],
   },
   {
+    slug: "energy-review",
+    title: "Energy review",
+    subtitle: "One HTML file that turns a raw meter export into an ISO 50001 energy review, checked on 51 real meters",
+    year: "2026",
+    venue: "Personal product project",
+    tags: ["JavaScript", "ISO 50001", "Forecasting", "AI agents", "Evaluation"],
+    repoHref: "https://github.com/Adnandbss/iso50001-energy-review",
+    liveHref: "https://adnandbss.github.io/iso50001-energy-review/",
+    abstract:
+      "An energy manager on an industrial site owes an energy review under ISO 50001: where the energy goes, which uses drift from their baseline, and where the year will land. I had built that review once as a Power BI report on top of an Excel model. I rebuilt it as one HTML file, with no dependency and no server. Drop a CSV or Excel export, and the page finds the drivers, fits the baselines, puts a cost on the drifts and forecasts the coming months. AI agents investigate a drift and draft the review, but every figure is computed by the page, never by the model. I built it with Claude Code, as a pair-programmer and as parallel sub-agents, each working on one module against a written contract.",
+    problem:
+      "The Power BI report opened on a workbook whose models were already made by hand: someone had picked the drivers and written the equations before the first chart. A raw export from a site looks nothing like that. It comes at 10-minute steps or as monthly totals, with dates in any notation, a stuck meter, a meter reset, a spike. And a dashboard that prices a drift in euros has not yet shown that its baseline holds on a meter it has never seen. Letting a language model write the review adds a second risk: asked for a total, a model will produce one, right or wrong.",
+    approach:
+      "The integration reads any CSV, TXT or Excel export, groups finer readings by day, maps the columns, and lists the data problems with their dates. The baseline is found by exhaustive search over the candidate drivers and validated on months it has not seen, then scored per ASHRAE Guideline 14. Drift episodes are ranked by cost without double counting. The forecast carries an 80% band and a backtest against a naive method. An agent investigates a drift with five read-only tools that return computed totals and explicit errors. A second agent reviews the note in a separate conversation, and every number in it is checked against the tool results. Nothing leaves the browser in the default demo mode. Every push runs 2,617 checks across 21 suites, then a headless-Chrome walkthrough of every page in light and dark, at 1280 and 375 px.",
+    outcome:
+      "The page's own backtest was flattering. It reused equations fitted on the whole history, including the weeks it claimed to forecast, and announced an 18.6% error. Run on 51 real meters from 45 public buildings in Drammen, Norway, with the model refitted at each date, the median error at 6 months is 20.0%, against 22.9% for \"same week last year\". It clearly beats that naive method on 34 meters, not 43. The page now runs the strict protocol. The 80% band held 76.5% of the actuals; recalibrated by conformal prediction on its own past errors, it holds 81.1%. The same data exposed two bugs on the overview: one mis-scaled heat reading turned a −1.6% gap into \"+440%\". Drift detection was measured by injecting increases into those series. A sustained +20% is flagged within 4 weeks in 67% of cases, against 15% on the same series left untouched. A +3 to 5% increase is barely distinguishable from noise, and an untouched series raises about 1.5 false alarms a year. The criteria set in advance are not met, so the Drifts page makes no reliability claim. On a steel plant, a calendar alone forecasts no better than \"same weekday last week\": 43.2% off at 6 months. On the 26-question bench, a small model gets 26 of 26, including 7 justified abstentions on the traps, and the drift note has 100 of its 100 numbers traced to tool results. The bench does not yet separate models.",
+    gallery: [
+      {
+        id: "er0",
+        caption: "Refitted at each date on 51 real meters: 20.0%, not 18.6%. A +20% drift is caught; +5% is noise",
+        imageHref: "images/projects/energy-review/headline.svg",
+      },
+      {
+        id: "er1",
+        caption: "Landing page — drop a meter export, or open a fictitious site. The file never leaves the browser",
+        imageHref: "images/projects/energy-review/1.png",
+      },
+      {
+        id: "er2",
+        caption: "Overview — the decision first: the gap to baseline, the costliest drifts, the year-end landing",
+        imageHref: "images/projects/energy-review/2.png",
+      },
+      {
+        id: "er3",
+        caption: "Drifts — episodes ranked by cost. The detail and the agent's note open beside the list",
+        imageHref: "images/projects/energy-review/3.png",
+      },
+      {
+        id: "er4",
+        caption: "Meters and uses — one piece of information per column, colour only on the gap bar",
+        imageHref: "images/projects/energy-review/4.png",
+      },
+      {
+        id: "er5",
+        caption: "Forecast — the page says so when its method does worse than the naive one on this meter",
+        imageHref: "images/projects/energy-review/5.png",
+      },
+    ],
+  },
+  {
     slug: "heat-pump-fdd",
     title: "Heat Pump FDD",
     subtitle: "A service queue that dispatches only on faults validated on measured units",

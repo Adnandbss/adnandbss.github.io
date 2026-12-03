@@ -4,6 +4,7 @@
  */
 export const PROJECT_POSTER_BUILD_SLUGS: readonly string[] = [
   "geste",
+  "energy-review",
   "heat-pump-fdd",
   "solar-gas-turbine",
   "microgravity-boiling",
